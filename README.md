@@ -1,3 +1,9 @@
+# ARCHIVE - NOT THE WORKING CODEBASE
+
+This repository is an archived spike/prototype.
+It contains useful design notes and partial implementations,
+but it is not the active or recommended OpenClawBrain codebase.
+
 # OpenClawBrain
 
 A learning context engine for [OpenClaw](https://github.com/openclaw/openclaw). Fork of [lossless-claw](https://github.com/Martian-Engineering/lossless-claw) that adds a paper-faithful reinforcement learning layer for context routing.
