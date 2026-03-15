@@ -6,6 +6,8 @@ A learning context engine for [OpenClaw](https://github.com/openclaw/openclaw). 
 
 **Project site:** [openclawbrain.ai](https://openclawbrain.ai)
 
+**Featured paper:** [Jonathan Gu's 2016 reinforcement-learning paper](https://openclawbrain.ai/jonathan-gu-2016-reinforcement-learning-paper.pdf) — the paper behind the corrected policy-gradient story informing the project's learning direction.
+
 OpenClawBrain combines two systems in one plugin:
 
 - **Lossless transcript memory** (inherited from lossless-claw) — every message persisted, older chunks summarized into a DAG, nothing lost
