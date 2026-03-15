@@ -4,6 +4,8 @@ A learning context engine for [OpenClaw](https://github.com/openclaw/openclaw). 
 
 **Your OpenClaw agent should not relearn the same lesson twice.**
 
+**Project site:** [openclawbrain.ai](https://openclawbrain.ai)
+
 OpenClawBrain combines two systems in one plugin:
 
 - **Lossless transcript memory** (inherited from lossless-claw) — every message persisted, older chunks summarized into a DAG, nothing lost
