@@ -558,4 +558,11 @@ export function runLcmMigrations(
       SELECT summary_id, content FROM summaries;
     `);
   }
+
+  // Brain learning layer tables
+  runBrainMigrations(db);
 }
+
+// Re-export for direct use
+import { runBrainMigrations } from "../brain/migration.js";
+export { runBrainMigrations };

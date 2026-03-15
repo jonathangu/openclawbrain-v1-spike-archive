@@ -1316,6 +1316,58 @@ const lcmPlugin = {
       }),
     );
 
+    // ─── Brain learning layer ───
+    // Deferred init: brain loads lazily on first use to avoid blocking plugin registration
+    let brainService: any = null;
+    const getBrain = () => {
+      if (brainService) return brainService;
+      try {
+        const { getLcmConnection } = require("./src/db/connection.js");
+        const { BrainService } = require("./src/brain/index.js");
+        const brainDb = getLcmConnection(deps.config.databasePath);
+        brainService = new BrainService({ db: brainDb, deps });
+        api.logger.info("[brain] Learning layer initialized");
+        return brainService;
+      } catch (err) {
+        api.logger.warn(`[brain] Failed to initialize: ${(err as Error).message}`);
+        return null;
+      }
+    };
+
+    try {
+      const { createBrainTeachTool, createBrainStatusTool, createBrainTraceTool } =
+        require("./src/brain/index.js");
+
+      const brainToolDeps = {
+        teach: async (instruction: string, kind?: string, tags?: string[]) => {
+          const b = getBrain();
+          return b ? b.teach(instruction, kind, tags) : { nodeId: "brain-not-initialized" };
+        },
+        status: async () => {
+          const b = getBrain();
+          return b ? b.status() : { error: "brain not initialized" };
+        },
+        getTrace: async (id?: string) => {
+          const b = getBrain();
+          return b ? b.getTrace(id) : null;
+        },
+      };
+
+      api.registerTool(() => createBrainTeachTool(brainToolDeps));
+      api.registerTool(() => createBrainStatusTool(brainToolDeps));
+      api.registerTool(() => createBrainTraceTool(brainToolDeps));
+
+      api.registerService({
+        id: "brain-learner",
+        start: () => { const b = getBrain(); if (b) b.startTrainer(); },
+        stop: () => { if (brainService) brainService.stopTrainer(); },
+      });
+
+      api.logger.info("[brain] Learning layer registered");
+    } catch {
+      // Brain is optional — fail open, never break the session
+    }
+
     api.logger.info(
       `[lcm] Plugin loaded (enabled=${deps.config.enabled}, db=${deps.config.databasePath}, threshold=${deps.config.contextThreshold})`,
     );
